@@ -1,68 +1,83 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#273642">
-<meta name="description" content="John Waggott’s personal base camp. Explore projects, experience, my story and contact.">
-<title>John Waggott · Base Camp</title>
-<link rel="stylesheet" href="camp.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#243e36">
+  <meta name="description" content="John Waggott — Grade 12 student interested in business and entrepreneurship. Explore Boreal Bound, Front Office, school leadership and work experience.">
+  <title>John Waggott — Projects and experience</title>
+  <link rel="canonical" href="https://jwaggott.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="John Waggott — Projects and experience">
+  <meta property="og:description" content="Software projects, school sport and work experience. Business, sport and the outdoors are where I start.">
+  <meta property="og:url" content="https://jwaggott.github.io/">
+  <meta property="og:image" content="https://jwaggott.github.io/assets/boreal-bound.webp">
+  <meta property="og:image:alt" content="Boreal Bound, John Waggott’s canoe trip planning project">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/canoe-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="camp.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-<header><button class="brand" id="home" aria-label="John Waggott, return to base camp">JOHN WAGGOTT</button><button id="reopen" aria-label="Reopen my story" title="My story">My story</button></header>
-<main><div class="viewport" id="viewport"><div class="world" id="world" tabindex="0" aria-label="Base camp map. Use arrow keys or W A S D to paddle, Enter to explore the nearest dock, and Escape to return."><div class="art" aria-hidden="true"></div><i class="smoke" aria-hidden="true"></i><i class="flame" aria-hidden="true"></i><div class="old-boat-patch" aria-hidden="true"></div><button class="stop" data-stop="projects">Projects</button><button class="stop" data-stop="experience">Experience</button><button class="stop" data-stop="contact">Contact</button><div class="boat" id="boat" aria-hidden="true"><div class="ripple"></div><div class="sprite"></div></div><div class="prompt">Where shall we head next?</div><div class="status" id="status" role="status" aria-live="polite"></div></div></div><div class="touch-controls" aria-label="Choose a destination"><button data-destination="projects">Projects</button><button data-destination="experience">Experience</button><button data-destination="contact">Contact</button></div></main><dialog id="intro" aria-labelledby="story-title"><div class="roll top"></div><article><h1 id="story-title">John Waggott</h1>
-<p>Hi there! My name is John Waggott, and I'm currently a Grade 12 student with a passion for business, entrepreneurship and applying myself whenever I can.</p>
-<p>From a young age, I've always wanted to push boundaries in everything I do. Whether that's founding the intramural sports league at my school, developing software passion projects to try something new or canoeing through the Canadian wilderness one month at a time, I've always enjoyed challenging myself, bringing people together and turning ideas into reality.</p>
-<p>This website is a little collection of who I am, what I've accomplished and what I'm working towards.</p>
-<p>Thank you for taking the time to get to know the next household name, and feel free to reach out at <a href="mailto:johnwaggott7@gmail.com">johnwaggott7@gmail.com</a>.</p>
-<button id="begin">Let the adventure begin →</button></article><div class="roll bottom"></div></dialog>
-<dialog id="page" aria-labelledby="page-title"><div class="panel-head"><h1 id="page-title"></h1><button class="back" id="back">Close ×</button></div><div class="empty" id="page-content"><!-- Add the content for each section in SECTIONS below. --></div></dialog>
-<dialog class="clouds" id="clouds" aria-hidden="true"><div class="cloud left"></div><div class="cloud right"></div></dialog>
-<noscript><p>John Waggott · Base Camp</p><p>Enable JavaScript to paddle around the lake and explore the four destinations: Projects, Experience, My Story and Contact.</p></noscript>
-<script>
-'use strict';
-// All artwork, styling and interaction live in this single HTML file.
-// Add your own trusted HTML to each content field when ready.
-const SECTIONS={"projects": {"title": "Projects", "content": "<section><h2>Front Office</h2><img style=\"width:100%;border:5px solid white;box-shadow:1px 2px 4px #aaa\" alt=\"Front Office franchise selection screen\" src=\"assets/front.webp\"><p>An interactive NFL general manager simulator that combines my passions for sports, business and economics. Front Office challenges users to manage rosters, negotiate contracts and build successful teams under realistic financial constraints.</p><a class=\"action\" target=\"_blank\" rel=\"noopener\" href=\"https://front-office-colts-lab.singlecookie4.chatgpt.site/\">Explore Project</a></section><section><h2>Knights Intramural League</h2><p>A multi-sport league I founded to make sports more accessible within my school community. With approximately 70 participants and a 75% increase in participation, the league brings students together through soccer, basketball and ball hockey throughout the school year.</p><a class=\"action\" target=\"_blank\" rel=\"noopener\" href=\"https://www.instagram.com/rsgc_intramurals/\">View on Instagram</a></section>"}, "experience": {"title": "Experience", "content": "<section><h2>Work Experience</h2><h3>Rosedale Park Tennis Club</h3><strong>Front Desk Staff | June 2025 \u2013 Present</strong><p>Responsible for opening and closing the clubhouse, managing member check-ins, coordinating court availability during busy periods and maintaining a clean and welcoming environment for members.</p><strong>Tennis Instructor | May 2024 \u2013 May 2025</strong><p>Coached young tennis players through summer and after-school programs, leading activities and helping participants develop their tennis skills in three- to four-hour coaching sessions.</p><h3>York Racquets Club</h3><strong>Tennis Coaching Assistant | October 2024 \u2013 March 2025</strong><p>Assisted with Red Ball and Orange Ball tennis programs for groups of 4\u201312 children, occasionally leading lessons independently and helping players develop foundational tennis skills.</p><h2>Certifications &amp; Qualifications</h2><strong>DELF B2 \u2014 French Language Proficiency</strong><p>Issued by the French Ministry of National Education.</p></section><section><h2>School Leadership</h2><div class=\"role\"><strong>Student Life &amp; Intramurals Prefect</strong><p>Promote student engagement and contribute to school culture through organizing events, developing initiatives and creating opportunities for students to get involved.</p></div><div class=\"role\"><strong>Senior Debate Team Leader</strong><p>Lead weekly debate practices and mentor novice debaters, helping them develop their confidence, public speaking and critical thinking skills.</p></div><div class=\"role\"><strong>Varsity Swim Captain</strong><p>Lead by example through consistent training, encourage swimmers of varying abilities and help foster a supportive and competitive team environment.</p></div><div class=\"role\"><strong>Outdoor Education Leader</strong><p>Mentored younger students in outdoor settings, drawing on my wilderness experience to help them overcome challenges, develop practical skills and become more independent.</p></div><div class=\"role\"><strong>Peer Tutor</strong><p>Provided individualized academic support to younger students across multiple subjects, adapting my teaching style to their needs.</p></div><div class=\"role\"><strong>House Captain</strong><p>Organize house activities, charitable initiatives and school spirit events to encourage participation and strengthen the school community.</p></div></section>"}, "contact": {"title": "Contact", "content": "<section><h2>Contact</h2><h3>Let's Connect</h3><p>Whether you'd like to discuss a project, share an opportunity or simply get in touch, I'd love to hear from you.</p><div class=\"woods\" aria-hidden=\"true\"></div></section><section><a class=\"row\" href=\"https://www.linkedin.com/in/john-waggott-15063a40b/\" target=\"_blank\" rel=\"noopener\"><strong>LinkedIn</strong><br>Connect with me professionally.</a><a class=\"row\" href=\"https://github.com/jwaggott\" target=\"_blank\" rel=\"noopener\"><strong>GitHub</strong><br>Explore my projects and code.</a><a class=\"row\" href=\"mailto:johnwaggott7@gmail.com\" ><strong>Email</strong><br>Send me an email.<br>johnwaggott7@gmail.com</a></section>"}};
-const docks={projects:{x:20,y:45},experience:{x:47.5,y:40.5},contact:{x:84.2,y:48.5}};
-const world=document.querySelector('#world'),boat=document.querySelector('#boat'),page=document.querySelector('#page'),status=document.querySelector('#status'),clouds=document.querySelector('#clouds');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let position={x:50,y:55.5},target=null,keys=new Set(),last=0,transitioning=false,returnFocus=null,journey=0;
-function paint(){boat.style.left=position.x+'%';boat.style.top=position.y+'%'}
-function nearest(){return Object.keys(docks).reduce((a,b)=>distance(docks[a])<distance(docks[b])?a:b)}
-function distance(p){return Math.hypot(p.x-position.x,p.y-position.y)}
-function permitted(x,y){if(y<39||y>85)return false;const left=y<49?17:y<65?10:y<74?22:33;const right=y<50?87:y<64?92:y<74?80:68;return x>left&&x<right}
-function move(dx,dy){if(permitted(position.x+dx,position.y))position.x+=dx;if(permitted(position.x,position.y+dy))position.y+=dy}
-function sail(id,source){if(transitioning||target?.id||page.open||!docks[id])return;keys.clear();returnFocus=source||document.activeElement;target={...docks[id],id,start:{...position},started:performance.now(),duration:1400};status.textContent='Paddling to '+SECTIONS[id].title.toLowerCase()+'…';if(reduced){position={x:target.x,y:target.y};paint();target=null;openStop(id)}else world.focus({preventScroll:true})}
-async function openStop(id){if(transitioning||page.open)return;transitioning=true;target=null;keys.clear();boat.classList.remove('moving');const token=++journey;const wait=ms=>new Promise(r=>setTimeout(r,ms));if(!reduced){clouds.showModal();clouds.classList.add('active');await new Promise(requestAnimationFrame);clouds.classList.add('covered');await wait(520)}if(token!==journey)return;document.querySelector('#page-title').textContent=SECTIONS[id].title;document.querySelector('#page-content').innerHTML=SECTIONS[id].content;page.showModal();if(clouds.open){clouds.close();clouds.showModal()}document.querySelector('#back').focus();status.textContent='';if(!reduced){await wait(120);clouds.classList.remove('covered');await wait(520);clouds.classList.remove('active');if(clouds.open)clouds.close()}transitioning=false}
-function home(){if(transitioning)return;target=null;keys.clear();if(page.open)page.close();position={x:50,y:55.5};paint();status.textContent='';world.focus({preventScroll:true})}
-document.querySelectorAll('[data-stop],[data-destination]').forEach(b=>b.addEventListener('click',()=>sail(b.dataset.stop||b.dataset.destination,b)));
-document.querySelector('#home').onclick=home;document.querySelector('#back').onclick=()=>page.close();
-page.addEventListener('close',()=>{keys.clear();(returnFocus||world).focus({preventScroll:true})});page.addEventListener('cancel',e=>{if(transitioning)e.preventDefault()});
-world.addEventListener('pointerdown',e=>{if(e.target.closest('button')||transitioning||page.open)return;const r=world.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*100,y=(e.clientY-r.top)/r.height*100;if(permitted(x,y)){keys.clear();target={x,y};status.textContent='';world.focus({preventScroll:true})}});
-window.addEventListener('keydown',e=>{if(intro.open||page.open||transitioning)return;if(e.key==='Escape'){home();return}if(document.activeElement!==world)return;const k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){e.preventDefault();target=null;keys.add(k);status.textContent=''}if(e.key==='Enter'){e.preventDefault();const id=nearest();returnFocus=world;sail(id,world)}});
-window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));window.addEventListener('blur',()=>keys.clear());document.addEventListener('visibilitychange',()=>{keys.clear();last=0});
-function frame(now){const dt=Math.min((now-last)/1000||0,.04);last=now;let moving=false;if(!intro.open&&!page.open&&!transitioning){const dx=Number(keys.has('arrowright')||keys.has('d'))-Number(keys.has('arrowleft')||keys.has('a')),dy=Number(keys.has('arrowdown')||keys.has('s'))-Number(keys.has('arrowup')||keys.has('w'));if(dx||dy){const n=Math.hypot(dx,dy);move(dx/n*dt*15,dy/n*dt*22);moving=true}else if(target?.id){const progress=Math.min(1,(now-target.started)/target.duration),ease=progress*progress*(3-2*progress);position={x:target.start.x+(target.x-target.start.x)*ease,y:target.start.y+(target.y-target.start.y)*ease};moving=true;if(progress===1){const id=target.id;target=null;openStop(id)}}else if(target){const d=distance(target);if(d<.35){const id=target.id;position={x:target.x,y:target.y};target=null;if(id)openStop(id)}else{const before={...position};move((target.x-position.x)/d*Math.min(d,dt*23),(target.y-position.y)/d*Math.min(d,dt*23));moving=true;if(Math.hypot(position.x-before.x,position.y-before.y)<.001){target=null;status.textContent='Choose a dock to explore.'}}}}boat.classList.toggle('moving',moving);paint();requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
-// Start mobile visitors at the canoe, while keeping every stop reachable by scrolling.
-const viewport=document.querySelector('#viewport');if(viewport.clientWidth<850)viewport.scrollLeft=(850-viewport.clientWidth)/2;
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#main" aria-label="John Waggott home"><svg viewBox="0 0 60 36" width="36" height="24" aria-hidden="true"><path d="M3 19Q30 34 57 19L51 30H10Z" fill="currentColor"/><path d="M20 3L39 23M17 2L23 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>John Waggott</span></a>
+    <nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="introduction shell" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow">Business, sport &amp; the outdoors</p>
+        <h1 id="intro-title">John Waggott<span class="heading-period">.</span></h1>
+        <p class="intro-lead">I’m a Grade 12 student interested in business and entrepreneurship. I build software projects and organise sport at school.</p>
+        <div class="intro-actions"><a class="button" href="#projects">See my projects <svg class="link-arrow arrow-down" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a class="plain-link" href="mailto:johnwaggott7@gmail.com">Get in touch <svg class="link-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+      </div>
+      <aside class="field-note" aria-label="Current work">
+        <span class="note-marker" aria-hidden="true">JW</span>
+        <p class="eyebrow">Currently working on</p>
+        <a href="#boreal-bound">Making canoe trips easier to plan <svg class="link-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <a href="#front-office">Exploring decisions in an NFL front office <svg class="link-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <p class="note-caption">Two independent projects. Built, tested and revised with AI assistance.</p>
+      </aside>
+    </section>
 
-const intro=document.querySelector('#intro');
-function showStory(){if(page.open||transitioning)return;keys.clear();target=null;intro.showModal()}
-document.querySelector('#reopen').onclick=showStory;
-function rememberVisit(){try{localStorage.setItem('visited-camp','yes')}catch{}}
-intro.addEventListener('close',rememberVisit);
-document.querySelector('#begin').onclick=async()=>{
- if(transitioning)return;
- transitioning=true;rememberVisit();
- const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- if(!reduced){intro.classList.add('launch');await pause(830)}
- intro.close();intro.classList.remove('launch');
- if(!reduced){clouds.classList.add('active');void clouds.offsetWidth;clouds.classList.add('covered');await pause(760);clouds.classList.remove('covered');await pause(520);clouds.classList.remove('active');if(clouds.open)clouds.close()}
- transitioning=false;world.focus({preventScroll:true})
-};
-let visited=false;try{visited=!!localStorage.getItem('visited-camp')}catch{}
-if(!visited)showStory();
-</script>
+    <section id="projects" class="projects shell" aria-labelledby="projects-title">
+      <div class="section-heading"><p class="eyebrow">01 — Selected work</p><h2 id="projects-title">Projects</h2><p>Things I’ve built around problems and interests I know.</p></div>
+      <article id="boreal-bound" class="project" aria-labelledby="boreal-title">
+        <a class="project-image boreal-image" href="https://jwaggott.github.io/borealbound/" target="_blank" rel="noopener noreferrer" aria-label="Open Boreal Bound in a new tab"><img src="assets/boreal-bound.webp" alt="Boreal Bound’s illustrated notebook with trip length, group size and departure date fields" width="1280" height="960" decoding="async" loading="lazy"></a>
+        <div class="project-copy"><p class="project-type">Canoe trip planner</p><h3 id="boreal-title">Boreal Bound</h3><p>Find a canoe trip, then keep equipment, meals and costs together in one notebook.</p>
+          <dl class="project-details"><div><dt>The work</dt><dd>I directed the planning flow and outdoors visual style, reviewing and refining an AI-assisted implementation.</dd></div><div><dt>Built with</dt><dd>JavaScript, HTML and CSS. Published on GitHub Pages.</dd></div><div><dt>Current stage</dt><dd>A working prototype covering researched options in Ontario and Nova Scotia. Prices and campsite availability need checking separately.</dd></div></dl>
+          <div class="project-links"><a href="https://jwaggott.github.io/borealbound/" target="_blank" rel="noopener noreferrer">Try Boreal Bound <svg class="link-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="https://github.com/jwaggott/borealbound" target="_blank" rel="noopener noreferrer">View source <svg class="link-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+        </div>
+      </article>
+      <article id="front-office" class="project" aria-labelledby="front-title">
+        <a class="project-image front-image" href="https://front-office-colts-lab.singlecookie4.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="Open Front Office in a new tab"><img src="assets/front.webp" alt="Front Office’s retro office artwork above the franchise search controls" width="1280" height="880" decoding="async" loading="lazy"></a>
+        <div class="project-copy"><p class="project-type">Sports &amp; business simulation</p><h3 id="front-title">Front Office</h3><p>Run an NFL team through contracts, trades and the draft. Compare the cost of a decision with what you expect it to achieve.</p>
+          <dl class="project-details"><div><dt>The work</dt><dd>I set the product goals and visual direction, and reviewed the experience through AI-assisted development and testing.</dd></div><div><dt>Built with</dt><dd>JavaScript, public football data and original simulation rules.</dd></div><div><dt>Current stage</dt><dd>All 32 teams are playable. Player identities and dated production are real; contracts, draft classes and season outcomes are simulated.</dd></div></dl>
+          <div class="project-links"><a href="https://front-office-colts-lab.singlecookie4.chatgpt.site/" target="_blank" rel="noopener noreferrer">Play Front Office <svg class="link-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="https://github.com/jwaggott/front-office" target="_blank" rel="noopener noreferrer">View source <svg class="link-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+        </div>
+      </article>
+      <article class="league-project" aria-labelledby="league-title"><div><p class="project-type">School sport &amp; leadership</p><h3 id="league-title">Knights Intramural League</h3></div><div><p>I founded a multi-sport league to make school sport more accessible. Approximately 70 students participate in soccer, basketball and ball hockey throughout the school year.</p><a class="plain-link" href="https://www.instagram.com/rsgc_intramurals/" target="_blank" rel="noopener noreferrer">See the league <svg class="link-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></article>
+    </section>
+
+    <section id="experience" class="experience shell" aria-labelledby="experience-title">
+      <div class="section-heading"><p class="eyebrow">02 — Work &amp; responsibility</p><h2 id="experience-title">Experience</h2></div>
+      <div class="experience-columns"><div><h3 class="column-title">Work</h3>
+        <article class="role"><p class="role-date">June 2025 – Present</p><h4>Front Desk Staff</h4><p class="organisation">Rosedale Park Tennis Club</p><p>Open and close the clubhouse, handle member check-ins and coordinate court availability during busy periods.</p></article>
+        <article class="role"><p class="role-date">May 2024 – May 2025</p><h4>Tennis Instructor</h4><p class="organisation">Rosedale Park Tennis Club</p><p>Coached young players in summer and after-school programs, leading activities and helping them develop their tennis skills.</p></article>
+        <article class="role"><p class="role-date">October 2024 – March 2025</p><h4>Tennis Coaching Assistant</h4><p class="organisation">York Racquets Club</p><p>Assisted with Red Ball and Orange Ball programs for groups of 4–12 children and occasionally led lessons independently.</p></article>
+      </div><div><h3 class="column-title">School &amp; qualifications</h3>
+        <article class="role"><h4>Student Life &amp; Intramurals Prefect</h4><p>Organise events and activities that encourage students to participate in school life.</p></article>
+        <article class="role"><h4>Senior Debate Team Leader</h4><p>Lead weekly practices and mentor novice debaters in public speaking and building an argument.</p></article>
+        <article class="role"><h4>Varsity Swim Captain</h4><p>Support teammates of different abilities through training and competition.</p></article>
+        <details class="additional-roles"><summary>More leadership &amp; qualifications</summary><div><h4>Outdoor Education Leader</h4><p>Mentored younger students in outdoor settings, helping them build practical skills and independence.</p><h4>Peer Tutor</h4><p>Provided individual academic support across multiple subjects.</p><h4>House Captain</h4><p>Organise house activities, charitable initiatives and school spirit events.</p><h4>DELF B2</h4><p>French language proficiency qualification issued by the French Ministry of National Education.</p></div></details>
+      </div></div>
+    </section>
+
+    <section id="about" class="about shell" aria-labelledby="about-title"><div class="section-heading"><p class="eyebrow">03 — Outside the screen</p><h2 id="about-title">A bit about me</h2></div><div class="about-copy"><p>Canoe trips through the Canadian wilderness are a big part of my life, including expeditions lasting a month at a time. That experience is behind Boreal Bound and the outdoors influence on this site.</p><p>Sport is another constant: coaching tennis, captaining the swim team and organising intramurals. I’m interested in the practical side of business—making decisions, organising people and improving something after seeing how it works.</p></div></section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title"><div class="shell contact-inner"><div><p class="eyebrow">04 — Contact</p><h2 id="contact-title">Get in touch.</h2><p>For opportunities, project feedback or a conversation about the work.</p></div><div class="contact-links"><a href="mailto:johnwaggott7@gmail.com">johnwaggott7@gmail.com <svg class="link-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="https://www.linkedin.com/in/john-waggott-15063a40b/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="link-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="https://github.com/jwaggott" target="_blank" rel="noopener noreferrer">GitHub <svg class="link-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></div></section>
+  </main>
+  <footer class="site-footer shell"><span>John Waggott</span><a href="https://github.com/jwaggott/jwaggott.github.io" target="_blank" rel="noopener noreferrer">Website source <svg class="link-arrow" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="#main">Back to top ↑</a></footer>
 </body>
 </html>

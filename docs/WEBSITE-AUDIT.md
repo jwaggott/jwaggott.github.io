@@ -23,7 +23,7 @@ The old site prioritises proving it can animate a canoe over proving why someone
 
 Use an editorial portfolio in warm paper and pine colours, a canoe mark and project imagery. Lead with a factual introduction; then show software projects, school leadership, work experience, a short personal note and contact. Remove the mandatory intro, cloud delays, game controls and modal books. Retain the original artwork files in the repository. Do not invent outcomes, users, qualifications or performance claims.
 
-Participation figures and work dates were already owner-supplied in the baseline. Keep the existing approximately 70 participants and reported 75% increase with explicit approximation; do not invent a time period or external verification. Keep existing role dates. Distinguish owner direction from AI-assisted implementation.
+Participation figures and work dates were already owner-supplied in the baseline. Retain approximately 70 participants as supplied. Omit the reported 75% increase because the baseline gives no comparison period; do not invent one or claim external verification. Keep existing role dates. Distinguish owner direction from AI-assisted implementation.
 
 ## Acceptance checks
 
@@ -35,3 +35,11 @@ Participation figures and work dates were already owner-supplied in the baseline
 - Images have dimensions and descriptive alternatives; below-fold imagery loads lazily.
 - Contact, project screenshots and all external destinations are checked.
 - Publish only after browser checks; verify Pages deployment and published assets.
+
+## Verification results
+
+- Chromium checks pass at 320px, 390px, 768px and 1440px: no horizontal overflow, functioning section links, images, keyboard focus and reduced motion.
+- Projects and contact navigation work with JavaScript disabled. Native Back navigation was checked.
+- axe-core 4.10.3 detected zero WCAG A/AA violations in its automated checks at 390px and 1440px. One check remained incomplete; this is not full accessibility certification.
+- Both app destinations returned HTTP 200 with the expected app titles. Front Office screenshot refreshed from its public landing page using verified TLS requests.
+- Original artwork and the pre-change implementation remain available in Git history. No saved app journals or careers were modified by this portfolio change.
