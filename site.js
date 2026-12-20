@@ -1,16 +1,14 @@
 'use strict';
-// Navigation and content work without JavaScript. Motion is a brief enhancement.
-document.documentElement.classList.add('enhanced');
-const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-for (const link of document.querySelectorAll('a[href^="#"]')) {
-  link.addEventListener('click', () => {
-    const target = document.getElementById(link.hash.slice(1));
-    if (!target) return;
-    target.setAttribute('tabindex', '-1');
-    target.focus({preventScroll: true});
-    if (!motionPreference.matches && target.animate) {
-      for (const animation of target.getAnimations()) animation.cancel();
-      target.animate([{opacity: 0.72}, {opacity: 1}], {duration: 180, easing: 'ease-out'});
-    }
-  });
+// Keep links to the previous single-page portfolio useful.
+const legacyRoutes = {
+  '#projects': 'projects.html', '#experience': 'experience.html',
+  '#contact': 'connect.html', '#connect': 'connect.html',
+  '#boreal-bound': 'projects.html#boreal-bound', '#front-office': 'projects.html#front-office'
+};
+if ((location.pathname.endsWith('/') || location.pathname.endsWith('/index.html')) && legacyRoutes[location.hash]) {
+  location.replace(legacyRoutes[location.hash]);
+}
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (!reducedMotion.matches && document.querySelector('main').animate) {
+  document.querySelector('main').animate([{opacity: 0.65}, {opacity: 1}], {duration: 180, easing: 'ease-out'});
 }

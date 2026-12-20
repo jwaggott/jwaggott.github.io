@@ -43,3 +43,7 @@ Participation figures and work dates were already owner-supplied in the baseline
 - axe-core 4.10.3 detected zero WCAG A/AA violations in its automated checks at 390px and 1440px. One check remained incomplete; this is not full accessibility certification.
 - Both app destinations returned HTTP 200 with the expected app titles. Front Office screenshot refreshed from its public landing page using verified TLS requests.
 - Original artwork and the pre-change implementation remain available in Git history. No saved app journals or careers were modified by this portfolio change.
+
+## Owner-approved visual revision
+
+The owner rejected the first remediation's long, text-heavy presentation. Its functional goals remain useful, but its visual direction did not meet the brief. The next approved rendering restores painted lakeshore artwork and uses a short About Me landing page with separate Experience, Projects, Connect and Other pages. Detailed project information now sits in expandable disclosures. The navigation remains immediate, responsive, keyboard accessible and usable without JavaScript. This is the design now being implemented; the original recommendation for a single scrolling editorial page is superseded.

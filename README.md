@@ -1,10 +1,16 @@
-# John Waggott — personal website
+# John Waggott — illustrated portfolio
 
-A static portfolio for professional contacts, built with HTML, CSS and a small optional JavaScript enhancement. Live at https://jwaggott.github.io/.
+A static, five-page portfolio at https://jwaggott.github.io/.
 
-Projects, experience and contact information are present in HTML and work without JavaScript. Native anchor navigation supports direct links. Short transitions respect reduced-motion preferences. No accounts, tracking libraries or build dependencies are used.
+- About Me: a short introduction against painted Canadian lakeshore artwork.
+- Experience: work, school leadership and qualifications.
+- Projects: visual cards for Boreal Bound and Front Office, expandable implementation details, and the intramural league.
+- Connect: email, LinkedIn and GitHub.
+- Other: canoe expeditions and sport.
 
-## Run and verify
+Every page uses real HTML links and works without JavaScript. Native page URLs support sharing and Back navigation. The small optional script preserves old single-page hash links and adds a brief reduced-motion-aware entrance fade. Text and controls are HTML, not embedded in the illustration.
+
+## Run and check
 
 ```
 python -m http.server 3000 --bind 0.0.0.0
@@ -12,8 +18,12 @@ node --check site.js
 python tests/portfolio.py
 ```
 
-The browser checks require Python Playwright and Chromium. They cover phone and desktop layouts, keyboard navigation, direct section links, scripts-disabled access, images and reduced motion.
+Browser checks require Python Playwright and Chromium. They cover all five pages at 320px, 390px, 768px and 1440px, active navigation, browser history, old links, expandable information, image loading, keyboard access, reduced motion and scripts-disabled navigation.
 
-GitHub Pages publishes from main. See docs/WEBSITE-AUDIT.md for the observed problems and remediation. Original base-camp artwork is retained in assets. The Boreal Bound image is a screenshot of the working app with example inputs; the Front Office screenshot was refreshed from the public landing page.
+GitHub Pages publishes the main branch. No framework, build step, tracking library or account system is required. Shared header/footer markup is present in each HTML page and should be updated together.
 
-Created and directed by John Waggott. AI assistance from Codex supported the audit, copy editing, implementation and verification. Project descriptions distinguish product direction from AI-assisted development. Participation figures and employment dates are owner-supplied; no usage metrics or professional qualifications are inferred.
+## Artwork and attribution
+
+The lakeshore illustration is AI-generated artwork derived from the owner-approved rendering. The project images are screenshots of the real apps. Original base-camp assets remain in the repository.
+
+Created and directed by John Waggott. Codex assisted with implementation, copy, testing and artwork. The approved layout restores the outdoors illustration and separates content into pages after the owner rejected the text-heavy audit revision. See docs/WEBSITE-AUDIT.md for that history. Experience dates and participation figures are owner-supplied; no usage statistics or qualifications are inferred.
