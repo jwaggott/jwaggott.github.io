@@ -14,25 +14,33 @@ with sync_playwright() as p:
    assert page.locator('dialog').count()==0
    assert page.locator('body').evaluate('(el)=>el.scrollWidth<=innerWidth'),(width,file)
    active=page.get_by_role('navigation').locator('[aria-current="page"]')
-   assert active.count()==1 and active.inner_text()==label
+   assert active.count()==(0 if label=='About Me' else 1)
+   if label!='About Me':assert active.inner_text()==label
+   assert page.locator('.brand svg').count()==0
+   assert page.get_by_role('navigation').get_by_role('link',name='About Me',exact=True).count()==0
    assert page.locator('main').evaluate('(el)=>el.getAnimations().length')==0
    if label=='About Me':
     assert page.get_by_role('heading',name='Hi, I’m John.').is_visible()
     assert page.locator('.project-card,.role').count()==0
+    assert page.locator('.about-intro > .eyebrow').count()==0
     assert page.locator('.hero-art img').evaluate('(el)=>el.complete&&el.naturalWidth>0')
     if width in [390,1440]:page.screenshot(path=f'/tmp/illustrated-home-{width}.png',full_page=True)
    if label=='Projects':
     assert page.locator('.project-card').count()==2
     assert page.get_by_role('link',name='Try Boreal Bound').is_visible()
-    assert page.locator('.project-story[open]').count()==0
-    page.get_by_text('How I built it',exact=True).first.click()
-    assert page.locator('.project-story').first.locator('dl').is_visible()
+    assert page.locator('.project-story').count()==0
     for image in page.locator('img').all():
      image.scroll_into_view_if_needed();assert image.evaluate('(el)=>el.complete&&el.naturalWidth>0')
    if label=='Experience':
-    page.get_by_text('More leadership & qualifications',exact=True).click()
     assert page.get_by_role('heading',name='DELF B2').is_visible()
+    assert page.locator('.work-entry').count()==3
+    assert page.locator('.leadership-list article').count()==6
+    assert page.locator('.responsibilities[open]').count()==0
+    page.get_by_text('Responsibilities',exact=True).first.click()
+    assert page.locator('.responsibilities').first.locator('p').is_visible()
    if label=='Connect':assert page.locator('a[href="mailto:johnwaggott7@gmail.com"]').count()==1
+   page.get_by_role('link',name='John Waggott home',exact=True).click()
+   assert page.url.endswith('/index.html')
   page.goto(BASE+'/index.html')
   page.get_by_role('navigation').get_by_role('link',name='Projects',exact=True).click()
   assert page.url.endswith('/projects.html')

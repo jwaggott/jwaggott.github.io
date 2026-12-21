@@ -766,3 +766,27 @@ nav a:hover::after,nav a[aria-current]::after {
     font-size:30px
   }
 }
+
+/* A compact, readable experience record. */
+.experience-page { max-width:1120px; }
+.experience-section { display:grid; grid-template-columns:180px minmax(0,1fr); gap:36px; padding:28px 0 36px; border-top:1px solid var(--line); }
+.experience-section > h2 { font-size:25px; line-height:1.35; padding-top:3px; }
+.work-entry { padding:22px 0; border-bottom:1px solid #d7cfb8; }
+.work-entry:first-child { padding-top:0; }
+.work-entry:last-child { border-bottom:0; padding-bottom:0; }
+.work-heading { display:flex; align-items:baseline; justify-content:space-between; gap:20px; }
+.work-heading h3, .leadership-list h3, .qualification-section h3 { font-size:21px; line-height:1.4; font-weight:600; }
+.work-heading .organisation { font-size:14px; margin-top:5px; }
+.work-date { font:13px/1.5 Arial,sans-serif; color:var(--muted); white-space:nowrap; }
+.work-summary { font-size:17px; margin-top:12px; }
+.responsibilities { margin-top:10px; }
+.responsibilities summary { cursor:pointer; display:inline-block; min-height:32px; font:13px/1.6 Arial,sans-serif; color:var(--muted); padding:6px 0; list-style:none; }
+.responsibilities summary::after { content:' +'; margin-left:8px; }
+.responsibilities[open] summary::after { content:' −'; }
+.responsibilities summary::-webkit-details-marker { display:none; }
+.responsibilities > p { font-size:16px; line-height:1.6; max-width:600px; margin-top:5px; color:var(--muted); }
+.leadership-list { display:grid; grid-template-columns:1fr 1fr; gap:24px 35px; }
+.leadership-list h3 { font-size:19px; }
+.leadership-list p, .qualification-section p { font-size:16px; margin-top:6px; color:var(--muted); line-height:1.5; }
+@media(max-width:900px) { .experience-section { grid-template-columns:140px minmax(0,1fr); gap:25px; } .work-heading { flex-direction:column; gap:7px; } }
+@media(max-width:600px) { .experience-section { grid-template-columns:1fr; gap:22px; padding-block:24px 30px; } .experience-section > h2 { font-size:26px; } .leadership-list { grid-template-columns:1fr; gap:21px; } .work-heading h3 { font-size:22px; } .work-summary { font-size:17px; } }

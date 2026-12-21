@@ -3,8 +3,8 @@
 A static, five-page portfolio at https://jwaggott.github.io/.
 
 - About Me: a short introduction against painted Canadian lakeshore artwork.
-- Experience: work, school leadership and qualifications.
-- Projects: visual cards for Boreal Bound and Front Office, expandable implementation details, and the intramural league.
+- Experience: a concise work history with expandable responsibilities, school leadership and qualifications.
+- Projects: visual cards for Boreal Bound and Front Office, short descriptions, app and source links, and the intramural league.
 - Connect: email, LinkedIn and GitHub.
 - Other: canoe expeditions and sport.
 
