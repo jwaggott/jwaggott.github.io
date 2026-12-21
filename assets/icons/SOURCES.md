@@ -1,0 +1,1 @@
+GitHub and LinkedIn SVG marks from Simple Icons v13 (CC0): https://github.com/simple-icons/simple-icons/tree/13.0.0/icons . Brand marks remain the property of their respective owners. The page inlines their original paths in the site text colour. Email, résumé and download are simple interface symbols.
