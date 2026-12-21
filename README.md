@@ -31,3 +31,9 @@ Created and directed by John Waggott. Codex assisted with implementation, copy, 
 ## Résumé
 
 Public résumé content comes from the owner-uploaded camp résumé and subsequent corrections, including the October 2026 front-desk end date. The public copy uses professional links and email; the uploaded private telephone number is omitted. Expired safety certifications remain explicitly expired. Edit resume/content.json and run python scripts/build-resume.py (requires pdfLaTeX) to rebuild the HTML and one-page PDF. The Jake’s Resume-inspired layout attribution and MIT license are in resume/TEMPLATE-LICENSE.txt.
+
+## Front Office public hosting
+
+The `/front-office/` directory is a built release of [jwaggott/front-office](https://github.com/jwaggott/front-office), not a second source copy to edit. `front-office/RELEASE.json` records its exact source commit. To publish an update, commit the source repository and run `python scripts/sync-front-office.py --source /path/to/front-office`. Commit the generated release with the portfolio update.
+
+This static edition uses bundled dated evidence and local feedback downloads. Careers can be exported from the former host and restored on the GitHub Pages origin. No server or private review database is included in the release.

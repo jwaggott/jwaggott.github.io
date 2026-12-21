@@ -1,5 +1,5 @@
 """Public portfolio navigation, compact experience and résumé regression checks."""
-import os, shutil, subprocess
+import os, shutil, subprocess, re
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
@@ -65,7 +65,7 @@ with sync_playwright() as p:
 text=subprocess.check_output(['pdftotext','assets/resume/John_Waggott_Resume.pdf','-']).decode()
 for value in ['John Waggott','October 2026','85 participants','expired November 2026']:
  assert value in text,value
-assert '416-805-1371' not in text
+assert not re.search(r'\b\d{3}[- .]\d{3}[- .]\d{4}\b', text)
 assert 'Boreal Bound' not in text and 'Front Office' not in text
 assert '\nProjects\n' not in text
 assert 'Pages:           1' in subprocess.check_output(['pdfinfo','assets/resume/John_Waggott_Resume.pdf']).decode()
