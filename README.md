@@ -24,7 +24,7 @@ GitHub Pages publishes the main branch. No framework, build step, tracking libra
 
 ## Artwork and attribution
 
-The lakeshore illustration is AI-generated artwork derived from the owner-approved rendering. The project covers are original, owner-approved illustrations in each app’s visual style. Original base-camp assets remain in the repository.
+The lakeshore illustration is AI-generated artwork derived from the owner-approved rendering. Experience uses an editorial layout grouped by employer, with a small AI-generated lakeshore vignette and source-attributed official club logos. The project covers are original, owner-approved illustrations in each app’s visual style. Original base-camp assets remain in the repository.
 
 Created and directed by John Waggott. Codex assisted with implementation, copy, testing and artwork. The approved layout restores the outdoors illustration and separates content into pages after the owner rejected the text-heavy audit revision. See docs/WEBSITE-AUDIT.md for that history. Experience dates and participation figures are owner-supplied; no usage statistics or qualifications are inferred.
 

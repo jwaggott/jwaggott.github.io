@@ -1,4 +1,4 @@
-"""Public portfolio navigation, compact experience and résumé regression checks."""
+"""Public portfolio navigation, editorial experience and résumé regression checks."""
 import os, shutil, subprocess, re
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -25,14 +25,20 @@ with sync_playwright() as p:
     assert page.locator('.intro-actions').get_by_role('link',name='Projects',exact=True).is_visible()
     assert urlsplit(page.url).path=='/' and not urlsplit(page.url).query
    if label=='Experience':
-    assert page.locator('.work-record-grid .record-card').count()==3
+    assert page.locator('.employer-group').count()==2
+    assert page.locator('.employment-role').count()==3
+    for img in page.locator('.employer-logo,.experience-vignette').all():
+     assert img.evaluate('(el)=>el.complete&&el.naturalWidth>0')
+    if width==1440:
+     assert page.locator('.experience-sidebar').bounding_box()['x']>page.locator('.experience-primary').bounding_box()['x']
+    if width==390:
+     assert page.locator('.experience-sidebar').bounding_box()['y']>page.locator('.experience-primary').bounding_box()['y']
     assert page.locator('.leadership-record-grid article').count()==6
     assert page.locator('.award-record article').count()==3
     assert page.get_by_text('June 2025–October 2026',exact=True).is_visible()
     assert page.get_by_text('Responsibilities',exact=True).count()==0
     assert page.locator('[role="tab"],[role="tabpanel"]').count()==0
     for target in ['work','leadership','qualifications','awards']:
-     page.locator('.experience-outline a[href="#'+target+'"]').click()
      assert page.locator('#'+target).is_visible()
     assert page.get_by_role('link',name='View résumé',exact=True).is_visible()
     if width in [390,1440]:page.screenshot(path=f'/tmp/experience-record-{width}.png',full_page=True)
@@ -69,4 +75,4 @@ assert not re.search(r'\b\d{3}[- .]\d{3}[- .]\d{4}\b', text)
 assert 'Boreal Bound' not in text and 'Front Office' not in text
 assert '\nProjects\n' not in text
 assert 'Pages:           1' in subprocess.check_output(['pdfinfo','assets/resume/John_Waggott_Resume.pdf']).decode()
-print('PASS: compact experience, all categories, roles, keyboard, no-JS, clean URLs, project covers, corrected dates and one-page downloadable résumé')
+print('PASS: editorial experience, grouped employers, responsive columns, logos, no-JS, clean URLs and résumé')

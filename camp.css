@@ -879,3 +879,80 @@ nav a:hover::after,nav a[aria-current]::after {
 .employer-logo { flex-shrink:0; object-fit:contain; display:block; }
 .employer-logo-rosedale { width:48px; height:48px; border-radius:7px; }
 .employer-logo-york { width:64px; height:48px; padding:5px; background:#be812d; border-radius:4px; }
+
+/* Approved editorial experience layout. */
+.experience-editorial { max-width:1280px; padding-top:25px; }
+.experience-intro { display:grid; grid-template-columns:auto 1fr 260px; align-items:center; gap:25px; min-height:180px; margin-bottom:24px; }
+.experience-intro h1 { font-size:clamp(42px,4.8vw,64px); }
+.experience-intro .resume-actions { justify-content:center; gap:24px; white-space:nowrap; }
+.experience-intro .resume-actions a:first-child { padding:0; color:var(--ink); background:none; text-decoration:underline; }
+.experience-vignette { width:260px; height:156px; object-fit:contain; }
+.experience-columns { display:grid; grid-template-columns:minmax(0,1.95fr) minmax(0,1fr); gap:54px; padding-bottom:32px; }
+.experience-primary,.experience-sidebar { min-width:0; }
+.experience-editorial .editorial-section { padding:25px 0; border-top:1px solid #baa278; scroll-margin-top:25px; }
+.experience-primary > .editorial-section:first-child,.experience-sidebar > .editorial-section:first-child { padding-top:0; border-top:0; }
+.experience-editorial .editorial-section > h2 { font-size:33px; line-height:1.2; margin-bottom:21px; }
+.experience-primary > #work > h2 { padding-bottom:14px; border-bottom:1px solid #baa278; }
+.experience-editorial .employer-group + .employer-group { margin-top:32px; }
+.employer-heading { display:flex; align-items:center; gap:18px; margin-bottom:23px; }
+.employer-heading h3 { font-size:27px; line-height:1.25; }
+.organisation-location,.section-organisation { font:12px/1.6 Arial,sans-serif; letter-spacing:1.6px; text-transform:uppercase; margin-top:7px; }
+.employment-roles { display:grid; gap:23px; }
+.employment-role { display:grid; grid-template-columns:126px minmax(0,1fr); gap:22px; }
+.experience-editorial .role-date { font:14px/1.5 Arial,sans-serif; color:var(--muted); }
+.employment-role > div { padding-left:23px; border-left:1px solid #baa278; }
+.experience-editorial h4 { font-size:23px; line-height:1.3; }
+.experience-editorial p { font-size:17px; line-height:1.55; }
+.experience-editorial .organisation-location,.experience-editorial .section-organisation { font:12px/1.6 Arial,sans-serif; }
+.employment-role h4 + p { margin-top:5px; }
+.experience-editorial .leadership-record-grid { gap:22px 28px; margin-top:20px; }
+.experience-editorial .leadership-record-grid article { padding:0; border:0; }
+.experience-editorial .leadership-record-grid h3 { font-size:21px; line-height:1.3; }
+.experience-editorial .leadership-record-grid p { margin-top:5px; }
+.experience-editorial #leadership > h2 { margin-bottom:7px; }
+.experience-editorial .expedition-record > h2 { margin-bottom:12px; }
+.experience-editorial .expedition-record h3 { font-size:23px; line-height:1.3; }
+.expedition-record .role-date { margin:7px 0 9px; }
+.experience-sidebar h3 { font-size:22px; line-height:1.3; }
+.experience-sidebar h3 + p { margin-top:8px; }
+.experience-sidebar p + p { margin-top:8px; }
+.experience-editorial .award-record article { display:block; padding:0; border:0; margin-bottom:24px; }
+.experience-editorial .award-record article:last-child { margin-bottom:0; }
+.experience-editorial .award-record h3 { font-size:21px; line-height:1.4; }
+.award-year { display:block; font:13px/1.6 Arial,sans-serif; color:var(--muted); margin-top:4px; }
+.experience-editorial .award-record article > p { margin-top:8px; }
+.experience-sidebar .previous-certifications > h2 { font-size:25px; }
+@media(max-width:1050px) {
+ .experience-intro { grid-template-columns:1fr auto; min-height:150px; }
+ .experience-intro .resume-actions { justify-content:flex-start; grid-column:1; grid-row:2; margin-top:-20px; }
+ .experience-vignette { grid-column:2; grid-row:1 / 3; width:220px; height:150px; }
+ .experience-columns { gap:32px; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); }
+ .employment-role { grid-template-columns:100px minmax(0,1fr); gap:16px; }
+ .employment-role > div { padding-left:16px; }
+ .employer-heading h3 { font-size:24px; }
+ .experience-editorial .leadership-record-grid { grid-template-columns:1fr; }
+}
+@media(max-width:760px) {
+ .experience-columns { grid-template-columns:1fr; gap:8px; }
+ .experience-editorial .leadership-record-grid { grid-template-columns:1fr 1fr; }
+ .experience-sidebar { display:grid; grid-template-columns:1fr 1fr; column-gap:30px; }
+ .experience-sidebar > #awards { grid-column:2; grid-row:1 / 4; border-top:0; padding-top:0; }
+}
+@media(max-width:520px) {
+ .experience-editorial { padding-top:20px; }
+ .experience-intro { gap:12px; margin-bottom:25px; min-height:145px; }
+ .experience-intro h1 { font-size:42px; }
+ .experience-vignette { width:112px; height:105px; }
+ .experience-intro .resume-actions { gap:22px; grid-column:1 / -1; grid-row:2; margin:0; font-size:14px; }
+ .experience-vignette { grid-row:1; }
+ .experience-editorial .editorial-section > h2 { font-size:30px; }
+ .employer-heading { gap:13px; margin-bottom:19px; }
+ .employer-heading h3 { font-size:24px; }
+ .employment-role { grid-template-columns:1fr; gap:7px; padding-left:16px; border-left:1px solid #baa278; }
+ .employment-role > div { border:0; padding:0; }
+ .experience-editorial .role-date { font-size:13px; }
+ .experience-editorial h4 { font-size:22px; }
+ .experience-editorial .leadership-record-grid,.experience-sidebar { grid-template-columns:1fr; }
+ .experience-sidebar > #awards { grid-column:auto; grid-row:auto; border-top:1px solid #baa278; padding-top:25px; }
+ .experience-sidebar > .editorial-section:first-child { padding-top:25px; border-top:1px solid #baa278; }
+}
