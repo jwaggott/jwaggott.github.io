@@ -3,9 +3,10 @@
 A static, four-page portfolio at https://jwaggott.github.io/.
 
 - About Me: a short introduction against painted Canadian lakeshore artwork.
-- Experience: a concise work history with expandable responsibilities, school leadership and qualifications.
+- Experience: a compact, switchable Work, Leadership, Qualifications and Awards view.
 - Projects: visual cards for Boreal Bound and Front Office, short descriptions, app and source links, and the intramural league.
-- Connect: email, LinkedIn and GitHub.
+- Connect: email, LinkedIn, GitHub and résumé links.
+- Résumé: a position-neutral digital view and downloadable one-page PDF.
 
 Every page uses real HTML links and works without JavaScript. Native page URLs support sharing and Back navigation. The small optional script preserves old single-page hash links and adds a brief reduced-motion-aware entrance fade. Text and controls are HTML, not embedded in the illustration.
 
@@ -17,12 +18,16 @@ node --check site.js
 python tests/portfolio.py
 ```
 
-Browser checks require Python Playwright and Chromium. They cover all four pages at 320px, 390px, 768px and 1440px, active navigation, browser history, old links, expandable information, image loading, keyboard access, reduced motion and scripts-disabled navigation.
+Browser checks require Python Playwright and Chromium. They cover all four pages at 320px, 390px, 768px and 1440px, active navigation, browser history, old links, experience category and role selection, image loading, keyboard access, reduced motion and scripts-disabled navigation.
 
 GitHub Pages publishes the main branch. No framework, build step, tracking library or account system is required. Shared header markup is present in each HTML page and should be updated together.
 
 ## Artwork and attribution
 
-The lakeshore illustration is AI-generated artwork derived from the owner-approved rendering. The project images are screenshots of the real apps. Original base-camp assets remain in the repository.
+The lakeshore illustration is AI-generated artwork derived from the owner-approved rendering. The project covers are original, owner-approved illustrations in each app’s visual style. Original base-camp assets remain in the repository.
 
 Created and directed by John Waggott. Codex assisted with implementation, copy, testing and artwork. The approved layout restores the outdoors illustration and separates content into pages after the owner rejected the text-heavy audit revision. See docs/WEBSITE-AUDIT.md for that history. Experience dates and participation figures are owner-supplied; no usage statistics or qualifications are inferred.
+
+## Résumé
+
+Public résumé content comes from the owner-uploaded camp résumé and subsequent corrections, including the October 2026 front-desk end date. The public copy uses professional links and email; the uploaded private telephone number is omitted. Expired safety certifications remain explicitly expired. Edit resume/content.json and run python scripts/build-resume.py (requires pdfLaTeX) to rebuild the HTML and one-page PDF. The Jake’s Resume-inspired layout attribution and MIT license are in resume/TEMPLATE-LICENSE.txt.
