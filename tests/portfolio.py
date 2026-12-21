@@ -1,5 +1,6 @@
 """Check the four-page illustrated portfolio against port 3000."""
 import os
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 BASE=os.environ.get('PORTFOLIO_URL','http://localhost:3000').rstrip('/')
 PAGES={'About Me':'index.html','Experience':'experience.html','Projects':'projects.html','Connect':'connect.html'}
@@ -28,6 +29,7 @@ with sync_playwright() as p:
     if width in [390,1440]:page.screenshot(path=f'/tmp/illustrated-home-{width}.png',full_page=True)
    if label=='Projects':
     assert page.locator('.project-card').count()==2
+    assert page.locator('.page-heading .eyebrow').count()==0
     assert page.get_by_role('link',name='Try Boreal Bound').is_visible()
     assert page.locator('.project-story').count()==0
     for image in page.locator('img').all():
@@ -35,29 +37,30 @@ with sync_playwright() as p:
    if label=='Experience':
     assert page.get_by_role('heading',name='DELF B2').is_visible()
     assert page.locator('.work-entry').count()==3
+    assert page.locator('.page-heading .eyebrow').count()==0
     assert page.locator('.leadership-list article').count()==6
     assert page.locator('.responsibilities[open]').count()==0
     page.get_by_text('Responsibilities',exact=True).first.click()
     assert page.locator('.responsibilities').first.locator('p').is_visible()
    if label=='Connect':assert page.locator('a[href="mailto:johnwaggott7@gmail.com"]').count()==1
    page.get_by_role('link',name='John Waggott home',exact=True).click()
-   assert page.url.endswith('/index.html')
+   assert urlsplit(page.url).path.endswith('/index.html')
   page.goto(BASE+'/index.html')
   page.get_by_role('navigation').get_by_role('link',name='Projects',exact=True).click()
-  assert page.url.endswith('/projects.html')
-  page.go_back();assert page.url.endswith('/index.html')
+  assert urlsplit(page.url).path.endswith('/projects.html')
+  page.go_back();assert urlsplit(page.url).path.endswith('/index.html')
   assert not errors,errors
   page.close()
  for label,file in PAGES.items():
   page=browser.new_page(java_script_enabled=False,viewport={'width':390,'height':844})
   page.goto(BASE+'/'+file);assert page.locator('h1').is_visible()
   page.get_by_role('navigation').get_by_role('link',name='Connect',exact=True).click()
-  assert page.url.endswith('/connect.html');page.close()
+  assert urlsplit(page.url).path.endswith('/connect.html');page.close()
  page=browser.new_page(viewport={'width':1440,'height':1000},reduced_motion='no-preference')
  page.goto(BASE+'/index.html',wait_until='domcontentloaded')
  page.keyboard.press('Tab');assert page.evaluate('document.activeElement.textContent')=='Skip to content'
  page.keyboard.press('Enter');assert page.evaluate('document.activeElement.id')=='main'
- page.goto(BASE+'/other.html');page.wait_for_url('**/index.html')
+ page.goto(BASE+'/other.html');page.wait_for_url('**/index.html*')
  page.goto(BASE+'/#projects');page.wait_for_url('**/projects.html')
  page.goto(BASE+'/#front-office');page.wait_for_url('**/projects.html#front-office')
  page.close();browser.close()
