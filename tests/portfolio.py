@@ -77,8 +77,10 @@ with sync_playwright() as p:
  assert Path(download.value.path()).read_bytes().startswith(b'%PDF')
  browser.close()
 text=subprocess.check_output(['pdftotext','assets/resume/John_Waggott_Resume.pdf','-']).decode()
-for value in ['John Waggott','October 2026','85 participants','expired November 2026','Boreal Bound','Front Office']:
+for value in ['John Waggott','October 2026','85 participants','expired November 2026']:
  assert value in text,value
 assert '416-805-1371' not in text
+assert 'Boreal Bound' not in text and 'Front Office' not in text
+assert '\nProjects\n' not in text
 assert 'Pages:           1' in subprocess.check_output(['pdfinfo','assets/resume/John_Waggott_Resume.pdf']).decode()
 print('PASS: compact experience, all categories, roles, keyboard, no-JS, clean URLs, project covers, corrected dates and one-page downloadable résumé')

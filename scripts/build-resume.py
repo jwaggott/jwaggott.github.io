@@ -38,7 +38,7 @@ for i in [0,1]:
  l=d['leadership'][i];source+=entry(l['title'],'Royal St. George’s College','Grade 12',l['description'])
 o=d['outdoor'];source+=entry(o['title'],o['organisation'],o['date'],o['description'])
 source+=r'\point{Additional roles: House Captain, Varsity Swim Captain, Debate Captain and Peer Tutor.}'+'\n'
-source+=r'\section{Projects}'+'\n'
+if d['projects']: source+=r'\section{Projects}'+'\n'
 for p in d['projects']:source+=r'\textbf{\href{'+p['url']+'}{'+tex(p['name'])+r'}} --- {\small '+tex(p['description'])+r'}\par\vspace{3pt}'+'\n'
 source+=r'\section{Awards}'+'\n'+r'{\small '+r'\enspace$\bullet$\enspace '.join(tex(a) for a in d['awards'])+'}\n'
 source+=r'\section{Certifications \& Skills}'+'\n'+r'{\small\textbf{Languages:} '+tex(d['languages'])+r'\\\textbf{Skills:} '+tex(d['skills'])+r'\\'+tex(d['prior_certifications'])+'}\n'+r'\end{document}'
@@ -54,7 +54,7 @@ body='<main id="main" tabindex="-1"><div class="resume-toolbar"><a href="experie
 body+='<section><h2>Education</h2>'+block(d['education']['name'],d['education']['qualification'],d['education']['date'],'Toronto, ON')+'</section>'
 body+='<section><h2>Experience</h2>'+''.join(block(w['title'],w['organisation'],w['date'],w['description']) for w in d['work'])+'</section>'
 body+='<section><h2>Leadership &amp; Activities</h2>'+''.join(block(l['title'],'Royal St. George’s College','Grade 12',l['description']) for l in d['leadership'][:2])+block(o['title'],o['organisation'],o['date'],o['description'])+'<p>Additional roles: House Captain, Varsity Swim Captain, Debate Captain and Peer Tutor.</p></section>'
-body+='<section><h2>Projects</h2>'+''.join('<h3><a href="'+p['url']+'">'+e(p['name'])+'</a></h3><p>'+e(p['description'])+'</p>' for p in d['projects'])+'</section>'
+if d['projects']: body+='<section><h2>Projects</h2>'+''.join('<h3><a href="'+p['url']+'">'+e(p['name'])+'</a></h3><p>'+e(p['description'])+'</p>' for p in d['projects'])+'</section>'
 body+='<section><h2>Awards</h2><ul>'+''.join('<li>'+e(a)+'</li>' for a in d['awards'])+'</ul></section><section><h2>Certifications &amp; Skills</h2><p>'+e(d['languages'])+'</p><p>'+e(d['skills'])+'</p><p>'+e(d['prior_certifications'])+'</p></section></article></main></div></body></html>'
 (ROOT/'resume.html').write_text(before+body)
 print('Built public résumé HTML and PDF.')
