@@ -845,3 +845,30 @@ nav a:hover::after,nav a[aria-current]::after {
 @media(max-width:820px) { .work-deck { grid-template-columns:220px minmax(0,1fr); gap:22px; } .job-card { padding:25px; } .job-card h2 { font-size:29px; } .job-description { font-size:19px; } .experience-categories { gap:25px; } }
 @media(max-width:600px) { .experience-board { padding:26px 0 35px; } .experience-heading { align-items:flex-start; flex-direction:column; gap:14px; margin-bottom:18px; } .experience-heading h1 { font-size:40px; } .resume-actions { gap:24px; font-size:14px; } .experience-categories { gap:0; justify-content:space-between; margin-bottom:20px; } .experience-categories a { font-size:15px; } .work-deck { grid-template-columns:1fr; gap:17px; } .is-interactive .job-selector { display:none; } .is-interactive .mobile-job-selector { display:grid; gap:7px; font:13px/1.5 Arial,sans-serif; } .mobile-job-selector select { width:100%; max-width:100%; min-height:44px; color:var(--ink); background:#fff8ea; border:1px solid var(--line); padding:8px; font:15px/1.5 Arial,sans-serif; } .job-card { padding:24px; min-height:250px; } .job-card h2 { font-size:30px; } .job-description { margin-top:20px; font-size:20px; } .leadership-deck,.qualification-deck { grid-template-columns:1fr; gap:12px; } .awards-deck h2 { font-size:21px; } .digital-resume { padding:25px 20px; font-size:16px; } .digital-resume h1 { font-size:32px; } .resume-entry>div { flex-direction:column; gap:4px; } .resume-toolbar { font-size:14px; } }
 @media print { .resume-page .site-header,.resume-toolbar { display:none; } .digital-resume { border:0; margin:0; padding:0; width:100%; max-width:none; } .digital-resume section { break-inside:avoid; } [data-experience-panel][hidden],[data-job][hidden] { display:block !important; } .job-selector,.mobile-job-selector,.experience-categories,.resume-actions { display:none !important; } }
+
+/* All experience is visible in one continuous record. */
+.experience-record { max-width:1260px; padding-top:32px; }
+.experience-outline { justify-content:flex-start; gap:30px; margin:0 0 30px; padding-bottom:12px; border-bottom:1px solid var(--line); }
+.experience-outline a { font-size:17px; padding:4px 0; text-decoration:underline; text-decoration-color:var(--accent); }
+.record-section { padding:25px 0 30px; scroll-margin-top:25px; }
+.record-section > h2 { font-size:28px; margin-bottom:22px; }
+.work-record-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.record-card { padding:23px; border:1px solid #c8bda3; border-top:3px solid #9b793e; background:#fff8eb; }
+.record-card h3 { font-size:25px; line-height:1.25; }
+.record-date { font:13px/1.5 Arial,sans-serif; color:var(--muted); margin-bottom:12px; }
+.record-organisation { font:14px/1.6 Arial,sans-serif; color:var(--muted); margin-top:9px; }
+.record-card > p:last-child { font-size:17px; line-height:1.6; margin-top:19px; }
+.leadership-record-grid,.qualification-record-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px 38px; }
+.leadership-record-grid article,.qualification-record-grid article { padding:10px 0 18px; border-bottom:1px solid #d7cfb7; }
+.leadership-record-grid h3,.qualification-record-grid h3,.field-experience h3 { font-size:21px; line-height:1.35; }
+.leadership-record-grid p,.qualification-record-grid p,.field-experience p { font-size:17px; line-height:1.6; margin-top:9px; }
+.field-experience { display:grid; grid-template-columns:1fr 1.6fr; gap:35px; padding:25px; background:#e9e8d9; margin-top:25px; border-left:3px solid #9b793e; }
+.field-experience .record-date { font-size:13px; margin:0 0 9px; }
+.field-experience .record-organisation { font-size:14px; }
+.field-experience p:first-child { margin-top:0; }
+.award-record article { display:grid; grid-template-columns:1.3fr 1fr; gap:28px; padding:20px 0; border-bottom:1px solid var(--line); align-items:baseline; }
+.award-record h3 { font-size:22px; line-height:1.4; }
+.award-record .record-date { margin:6px 0 0; }
+.award-record article > p { font-size:17px; line-height:1.6; }
+@media(max-width:820px) { .work-record-grid { gap:13px; } .record-card { padding:18px; } .record-card h3 { font-size:22px; } }
+@media(max-width:600px) { .experience-outline { justify-content:space-between; gap:9px; flex-wrap:wrap; } .experience-outline a { font-size:15px; } .work-record-grid,.leadership-record-grid,.qualification-record-grid,.field-experience,.award-record article { grid-template-columns:1fr; } .record-section { padding-block:20px 25px; } .work-record-grid { gap:16px; } .record-card h3 { font-size:26px; } .record-card { padding:22px; } .field-experience { gap:18px; padding:23px; } .award-record article { gap:10px; } .award-record h3 { font-size:22px; } }

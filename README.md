@@ -3,7 +3,7 @@
 A static, four-page portfolio at https://jwaggott.github.io/.
 
 - About Me: a short introduction against painted Canadian lakeshore artwork.
-- Experience: a compact, switchable Work, Leadership, Qualifications and Awards view.
+- Experience: one scrollable record of work, leadership, education, qualifications and awards.
 - Projects: visual cards for Boreal Bound and Front Office, short descriptions, app and source links, and the intramural league.
 - Connect: email, LinkedIn, GitHub and résumé links.
 - Résumé: a position-neutral digital view and downloadable one-page PDF.
@@ -18,7 +18,7 @@ node --check site.js
 python tests/portfolio.py
 ```
 
-Browser checks require Python Playwright and Chromium. They cover all four pages at 320px, 390px, 768px and 1440px, active navigation, browser history, old links, experience category and role selection, image loading, keyboard access, reduced motion and scripts-disabled navigation.
+Browser checks require Python Playwright and Chromium. They cover all four pages at 320px, 390px, 768px and 1440px, active navigation, browser history, old links, experience section navigation, image loading, keyboard access, reduced motion and scripts-disabled navigation.
 
 GitHub Pages publishes the main branch. No framework, build step, tracking library or account system is required. Shared header markup is present in each HTML page and should be updated together.
 
