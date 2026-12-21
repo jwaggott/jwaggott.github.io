@@ -17,31 +17,34 @@
       "title": "Front Desk Staff",
       "organisation": "Rosedale Park Tennis Club",
       "date": "June 2025–October 2026",
-      "description": "Managed member check-in, court access, opening and closing procedures, and facility upkeep."
+      "description": "Coordinated member check-in and court access, and managed clubhouse opening, closing and facility upkeep.",
+      "resume_extra": "Supported member services and kept the facility organised and welcoming during busy periods."
     },
     {
       "id": "tennis",
       "title": "Tennis Coaching Assistant",
       "organisation": "Rosedale Park Tennis Club",
       "date": "Summers 2024–2026",
-      "description": "Supported youth tennis lessons and helped young players develop their skills."
+      "description": "Supported youth tennis instruction through group lessons and activities that helped young players practise foundational skills."
     },
     {
       "id": "york",
       "title": "Tennis Coaching Assistant",
       "organisation": "York Racquets Club",
       "date": "October 2024–March 2025",
-      "description": "Coached groups of 4–12 children in Red Ball and Orange Ball programs, occasionally leading lessons independently."
+      "description": "Coached groups of 4–12 children in Red Ball and Orange Ball programs and occasionally led lessons independently."
     }
   ],
   "leadership": [
     {
       "title": "Student Life & Intramural Prefect",
-      "description": "Founded the Knights Intramural Soccer League and expanded the basketball program to 85 participants. Oversee scheduling, refereeing, communications and event promotion."
+      "description": "Founded the Knights Intramural Soccer League and expanded the basketball program to 85 participants.",
+      "resume_extra": "Oversee scheduling, refereeing and league operations; manage intramural media, communications and event promotion. Lead student engagement initiatives and organise the school club fair."
     },
     {
       "title": "Outdoor Education Leader",
-      "description": "Supported younger students on three five-day trips and completed three full-day leadership training sessions."
+      "description": "Mentored younger students during three five-day outdoor education trips, helping them build practical skills and independence.",
+      "resume_extra": "Completed three full-day leadership training sessions."
     },
     {
       "title": "House Captain",
@@ -64,7 +67,8 @@
     "title": "Wilderness Canoeing & Leader in Training",
     "organisation": "Camp Kandalore",
     "date": "Summers 2025–2026",
-    "description": "Completed a 25-day, 425 km Moisie River canoe expedition and two months of whitewater leadership programming in 2026."
+    "description": "Completed a 25-day, 425 km Moisie River canoe expedition, developing whitewater paddling, expedition teamwork and judgment in remote environments.",
+    "resume_extra": "Completed two months of whitewater leadership programming in 2026; applied first aid and emergency response skills during wilderness travel."
   },
   "awards": [
     "The Stuart Warren Memorial Award (2026)",
