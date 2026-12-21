@@ -1,8 +1,8 @@
-"""Check the five-page illustrated portfolio against port 3000."""
+"""Check the four-page illustrated portfolio against port 3000."""
 import os
 from playwright.sync_api import sync_playwright
 BASE=os.environ.get('PORTFOLIO_URL','http://localhost:3000').rstrip('/')
-PAGES={'About Me':'index.html','Experience':'experience.html','Projects':'projects.html','Connect':'connect.html','Other':'other.html'}
+PAGES={'About Me':'index.html','Experience':'experience.html','Projects':'projects.html','Connect':'connect.html'}
 with sync_playwright() as p:
  browser=p.chromium.launch(headless=True,executable_path='/usr/bin/chromium',args=['--no-sandbox'])
  for width in [320,390,768,1440]:
@@ -11,7 +11,8 @@ with sync_playwright() as p:
   for label,file in PAGES.items():
    r=page.goto(BASE+'/'+file,wait_until='networkidle');assert r.status==200,file
    assert page.locator('h1').count()==1
-   assert page.locator('dialog').count()==0
+   assert page.locator('dialog,footer').count()==0
+   assert page.get_by_role('navigation').get_by_role('link',name='Other',exact=True).count()==0
    assert page.locator('body').evaluate('(el)=>el.scrollWidth<=innerWidth'),(width,file)
    active=page.get_by_role('navigation').locator('[aria-current="page"]')
    assert active.count()==(0 if label=='About Me' else 1)
@@ -56,7 +57,8 @@ with sync_playwright() as p:
  page.goto(BASE+'/index.html',wait_until='domcontentloaded')
  page.keyboard.press('Tab');assert page.evaluate('document.activeElement.textContent')=='Skip to content'
  page.keyboard.press('Enter');assert page.evaluate('document.activeElement.id')=='main'
+ page.goto(BASE+'/other.html');page.wait_for_url('**/index.html')
  page.goto(BASE+'/#projects');page.wait_for_url('**/projects.html')
  page.goto(BASE+'/#front-office');page.wait_for_url('**/projects.html#front-office')
  page.close();browser.close()
-print('PASS: five separate pages, four viewports, navigation and Back, image loading, disclosures, keyboard, no-JS, reduced motion and old links')
+print('PASS: four separate pages, four viewports, navigation and Back, image loading, disclosures, keyboard, no-JS, reduced motion and old links')
