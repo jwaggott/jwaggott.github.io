@@ -1,0 +1,4 @@
+__pycache__/
+assets/resume/*.aux
+assets/resume/*.log
+assets/resume/*.out

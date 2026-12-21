@@ -1,0 +1,31 @@
+{
+  "name": "John Waggott",
+  "location": "Toronto, ON",
+  "email": "johnwaggott7@gmail.com",
+  "website": "https://jwaggott.github.io/",
+  "linkedin": "https://www.linkedin.com/in/john-waggott-15063a40b/",
+  "github": "https://github.com/jwaggott",
+  "education": {"name":"Royal St. George’s College","date":"Expected June 2027","qualification":"Ontario Secondary School Diploma; Grade 12","location":"Toronto, ON"},
+  "work": [
+    {"id":"front-desk","title":"Front Desk Staff","organisation":"Rosedale Park Tennis Club","date":"June 2025–October 2026","description":"Managed member check-in, court access, opening and closing procedures, and facility upkeep."},
+    {"id":"tennis","title":"Tennis Coaching Assistant","organisation":"Rosedale Park Tennis Club","date":"Summers 2024–2026","description":"Supported youth tennis lessons and helped young players develop their skills."},
+    {"id":"york","title":"Tennis Coaching Assistant","organisation":"York Racquets Club","date":"October 2024–March 2025","description":"Coached groups of 4–12 children in Red Ball and Orange Ball programs, occasionally leading lessons independently."}
+  ],
+  "leadership": [
+    {"title":"Student Life & Intramural Prefect","description":"Founded the Knights Intramural Soccer League and expanded the basketball program to 85 participants. Oversee scheduling, refereeing, communications and event promotion."},
+    {"title":"Outdoor Education Leader","description":"Supported younger students on three five-day trips and completed three full-day leadership training sessions."},
+    {"title":"House Captain","description":"Coordinate charity initiatives, spirit events and activities across grade levels."},
+    {"title":"Varsity Swim Captain","description":"Support teammates at practices and meets."},
+    {"title":"Debate Captain","description":"Mentor novice debaters in public speaking and argumentation."},
+    {"title":"Peer Tutor","description":"Provide individual support in mathematics, writing and science."}
+  ],
+  "outdoor":{"title":"Wilderness Canoeing & Leader in Training","organisation":"Camp Kandalore","date":"Summers 2025–2026","description":"Completed a 25-day, 425 km Moisie River canoe expedition and two months of whitewater leadership programming in 2026."},
+  "awards":["The Stuart Warren Memorial Award (2026)","The Bill Henry ’84 Award for Excellence in Debating (2025)","National Scientific Thinking Challenge — Gold Finish (2024)"],
+  "languages":"English, French and Spanish; DELF B2 French certification",
+  "skills":"Whitewater canoeing, wilderness camping, swimming and Taekwondo (black belt)",
+  "prior_certifications":"Previously held Standard First Aid & CPR-C and National Lifeguard — Pool; both expired November 2026.",
+  "projects":[
+    {"name":"Boreal Bound","url":"https://jwaggott.github.io/borealbound/","description":"Directed an AI-assisted canoe trip planner covering researched routes, equipment, meals and costs."},
+    {"name":"Front Office","url":"https://front-office-colts-lab.singlecookie4.chatgpt.site/","description":"Directed an AI-assisted NFL general manager simulation exploring roster decisions, negotiation and budget allocation."}
+  ]
+}

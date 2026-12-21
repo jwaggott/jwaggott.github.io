@@ -1,0 +1,45 @@
+% Jake's Resume-inspired layout. Adapted from Jake Gutierrez's MIT-licensed template.
+% Public contact uses email and professional links; private telephone omitted.
+\documentclass[letterpaper,11pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{titlesec,enumitem,tabularx}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={John Waggott Resume},pdfauthor={John Waggott}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\urlstyle{same}
+\raggedright
+\titleformat{\section}{\vspace{-4pt}\scshape\large}{}{0em}{}[\titlerule\vspace{-5pt}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\newcommand{\entry}[3]{\vspace{3pt}\textbf{#1}\hfill{\small #2}\\{\small\textit{#3}}\par}
+\newcommand{\point}[1]{\begin{itemize}[leftmargin=0.16in,topsep=1pt,itemsep=0pt,parsep=0pt]\item\small #1\end{itemize}\vspace{-1pt}}
+\begin{document}
+\begin{center}\textbf{\Huge\scshape John Waggott}\\[3pt]\small Toronto, ON $|$ \href{mailto:johnwaggott7@gmail.com}{johnwaggott7@gmail.com} $|$ \href{https://jwaggott.github.io/}{jwaggott.github.io}\\[1pt]\href{https://www.linkedin.com/in/john-waggott-15063a40b/}{LinkedIn} $|$ \href{https://github.com/jwaggott}{github.com/jwaggott}\end{center}
+\section{Education}
+\entry{Royal St. George's College}{Expected June 2027}{Ontario Secondary School Diploma; Grade 12 --- Toronto, ON}
+\section{Experience}
+\entry{Front Desk Staff}{June 2025--October 2026}{Rosedale Park Tennis Club}
+\point{Managed member check-in, court access, opening and closing procedures, and facility upkeep.}
+\entry{Tennis Coaching Assistant}{Summers 2024--2026}{Rosedale Park Tennis Club}
+\point{Supported youth tennis lessons and helped young players develop their skills.}
+\entry{Tennis Coaching Assistant}{October 2024--March 2025}{York Racquets Club}
+\point{Coached groups of 4--12 children in Red Ball and Orange Ball programs, occasionally leading lessons independently.}
+\section{Leadership \& Activities}
+\entry{Student Life \& Intramural Prefect}{Grade 12}{Royal St. George's College}
+\point{Founded the Knights Intramural Soccer League and expanded the basketball program to 85 participants. Oversee scheduling, refereeing, communications and event promotion.}
+\entry{Outdoor Education Leader}{Grade 12}{Royal St. George's College}
+\point{Supported younger students on three five-day trips and completed three full-day leadership training sessions.}
+\entry{Wilderness Canoeing \& Leader in Training}{Summers 2025--2026}{Camp Kandalore}
+\point{Completed a 25-day, 425 km Moisie River canoe expedition and two months of whitewater leadership programming in 2026.}
+\point{Additional roles: House Captain, Varsity Swim Captain, Debate Captain and Peer Tutor.}
+\section{Projects}
+\textbf{\href{https://jwaggott.github.io/borealbound/}{Boreal Bound}} --- {\small Directed an AI-assisted canoe trip planner covering researched routes, equipment, meals and costs.}\par\vspace{3pt}
+\textbf{\href{https://front-office-colts-lab.singlecookie4.chatgpt.site/}{Front Office}} --- {\small Directed an AI-assisted NFL general manager simulation exploring roster decisions, negotiation and budget allocation.}\par\vspace{3pt}
+\section{Awards}
+{\small The Stuart Warren Memorial Award (2026)\enspace$\bullet$\enspace The Bill Henry '84 Award for Excellence in Debating (2025)\enspace$\bullet$\enspace National Scientific Thinking Challenge --- Gold Finish (2024)}
+\section{Certifications \& Skills}
+{\small\textbf{Languages:} English, French and Spanish; DELF B2 French certification\\\textbf{Skills:} Whitewater canoeing, wilderness camping, swimming and Taekwondo (black belt)\\Previously held Standard First Aid \& CPR-C and National Lifeguard --- Pool; both expired November 2026.}
+\end{document}
