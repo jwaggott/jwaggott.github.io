@@ -37,3 +37,6 @@ Public résumé content comes from the owner-uploaded camp résumé and subseque
 The `/front-office/` directory is a built release of [jwaggott/front-office](https://github.com/jwaggott/front-office), not a second source copy to edit. `front-office/RELEASE.json` records its exact source commit. To publish an update, commit the source repository and run `python scripts/sync-front-office.py --source /path/to/front-office`. Commit the generated release with the portfolio update.
 
 This static edition uses bundled dated evidence and local feedback downloads. Careers can be exported from the former host and restored on the GitHub Pages origin. No server or private review database is included in the release.
+
+
+Public pages use `/experience/`, `/projects/`, `/connect/` and `/resume/`. Edit the root HTML files and run `python scripts/build-pages.py` to sync the folder pages. The résumé builder also runs this step. Original `.html` URLs remain functional and normalise to clean URLs in the browser.

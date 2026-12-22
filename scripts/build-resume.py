@@ -53,7 +53,7 @@ source+=r'\section{Certifications \& Skills}'+'\n'+r'{\small\textbf{Languages:} 
 subprocess.run(['pdflatex','-interaction=nonstopmode','-halt-on-error','-output-directory',str(ROOT/'assets/resume'),str(ROOT/'resume/John_Waggott_Resume.tex')],check=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
 # Use the portfolio header, with a focused paper document below it.
 base=(ROOT/'experience.html').read_text();before=base[:base.index('<main id="main"')]
-before=before.replace('<title>Experience — John Waggott</title>','<title>Résumé — John Waggott</title>').replace('https://jwaggott.github.io/experience.html','https://jwaggott.github.io/resume.html')
+before=before.replace('<title>Experience — John Waggott</title>','<title>Résumé — John Waggott</title>').replace('https://jwaggott.github.io/experience.html','https://jwaggott.github.io/resume.html').replace('https://jwaggott.github.io/experience/','https://jwaggott.github.io/resume/')
 before=before.replace('class="inside-page"','class="inside-page resume-page"')
 pdf=ROOT/'assets/resume/John_Waggott_Resume.pdf'
 info=subprocess.check_output(['pdfinfo',str(pdf)]).decode()
@@ -69,15 +69,17 @@ with tempfile.TemporaryDirectory(dir=ROOT/'assets/resume') as folder:
 pdf_hash=hashlib.sha256(pdf.read_bytes()).hexdigest()
 preview_hash=hashlib.sha256(preview.read_bytes()).hexdigest()
 asset_version=pdf_hash[:12]
-pdf_url='assets/resume/John_Waggott_Resume.pdf?v='+asset_version
-preview_url='assets/resume/John_Waggott_Resume_Preview.webp?v='+asset_version
+pdf_url='/assets/resume/John_Waggott_Resume.pdf?v='+asset_version
+preview_url='/assets/resume/John_Waggott_Resume_Preview.webp?v='+asset_version
 # Keep every download link on the same PDF version as the preview.
 for page_name in ['connect.html','experience.html']:
  page=ROOT/page_name
- page.write_text(re.sub(r'href="assets/resume/John_Waggott_Resume\.pdf(?:\?v=[^"]*)?"',f'href="{pdf_url}"',page.read_text()))
+ page.write_text(re.sub(r'href="/?assets/resume/John_Waggott_Resume\.pdf(?:\?v=[^"]*)?"',f'href="{pdf_url}"',page.read_text()))
 text=subprocess.check_output(['pdftotext','-layout',str(pdf),'-']).decode()
 before=before.replace('aria-current="page"','').replace('camp.css?v=experience-7','camp.css?v=resume-9').replace('site.js?v=portfolio-6','site.js?v=resume-9')
 body=f'''<main id="main" tabindex="-1"><div class="resume-toolbar"><a href="/" id="resume-back">Go back</a><div class="resume-file-actions"><a href="{pdf_url}">Open PDF</a><a href="{pdf_url}" download="John_Waggott_Resume.pdf">Download PDF</a></div></div><article class="digital-resume resume-pdf-preview" data-pdf-sha256="{pdf_hash}"><h1 class="visually-hidden">{e(d['name'])}</h1><a href="{pdf_url}" aria-label="Open résumé PDF with selectable text"><img src="{preview_url}" alt="Résumé preview rendered from the downloadable PDF" width="{width}" height="{height}" fetchpriority="high"></a><pre class="visually-hidden">{e(text)}</pre></article></main></div></body></html>'''
 (ROOT/'resume.html').write_text(before+body)
 (ROOT/'resume/build.json').write_text(json.dumps({'pdf_sha256':pdf_hash,'preview_sha256':preview_hash,'preview_source':'John_Waggott_Resume.pdf'},indent=2)+'\n')
 print('Built PDF and exact PDF-rendered preview.')
+
+subprocess.run(['python',str(ROOT/'scripts/build-pages.py')],check=True)

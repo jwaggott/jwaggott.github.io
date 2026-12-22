@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 BASE=os.environ.get('PORTFOLIO_URL','http://localhost:3000').rstrip('/')
-PAGES={'About Me':'index.html','Experience':'experience.html','Projects':'projects.html','Connect':'connect.html'}
+PAGES={'About Me':'index.html','Experience':'experience/','Projects':'projects/','Connect':'connect/'}
 with sync_playwright() as p:
  executable=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium')
  launch={'headless':True,'args':['--no-sandbox']}
@@ -15,6 +15,7 @@ with sync_playwright() as p:
   errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
   for label,file in PAGES.items():
    response=page.goto(BASE+'/'+file,wait_until='networkidle');assert response.status==200
+   if label!='About Me':assert urlsplit(page.url).path=='/'+file
    assert page.locator('h1').count()==1
    assert page.locator('body').evaluate('(el)=>el.scrollWidth<=innerWidth'),(label,width)
    assert page.locator('footer,.brand svg').count()==0
@@ -48,7 +49,7 @@ with sync_playwright() as p:
     assert page.locator('.page-heading .eyebrow').count()==0
     for img in page.locator('img').all():
      img.scroll_into_view_if_needed();assert img.evaluate('(el)=>el.complete&&el.naturalWidth>0')
-    assert page.locator('img[src="assets/boreal-cover.webp"]').count()==1
+    assert page.locator('img[src="/assets/boreal-cover.webp"]').count()==1
    if label=='Connect':
     assert page.get_by_role('link',name='Résumé Download PDF',exact=True).get_attribute('download') is not None
     assert page.locator('a[href="resume.html"]').count()==0
@@ -63,7 +64,7 @@ with sync_playwright() as p:
  assert page.locator('body').evaluate('(el)=>el.scrollWidth<=innerWidth')
  page.close()
  page=browser.new_page(viewport={'width':390,'height':844})
- for source,label in [('experience.html','View résumé')]:
+ for source,label in [('experience/','View résumé')]:
   page.goto(BASE+'/'+source)
   page.get_by_role('link',name=label).click()
   assert page.locator('.resume-pdf-preview img').evaluate('(e)=>e.complete&&e.naturalWidth>0')
@@ -76,7 +77,7 @@ with sync_playwright() as p:
  page=browser.new_page(viewport={'width':1280,'height':900},reduced_motion='reduce')
  page.goto(BASE+'/index.html?v=clean-4');assert urlsplit(page.url).path=='/' and not urlsplit(page.url).query
  page.goto(BASE+'/other.html');page.wait_for_url(lambda url:urlsplit(url).path=='/')
- page.goto(BASE+'/#projects');page.wait_for_url('**/projects.html')
+ page.goto(BASE+'/#projects');page.wait_for_url('**/projects/')
  page.goto(BASE+'/resume.html');assert page.locator('h1').inner_text()=='John Waggott'
  with page.expect_download() as download:page.get_by_role('link',name='Download PDF',exact=True).click()
  assert Path(download.value.path()).read_bytes().startswith(b'%PDF')
