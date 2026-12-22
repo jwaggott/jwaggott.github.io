@@ -1,0 +1,12 @@
+# This game bundle is generated from the separate Front Office source repository.
+front-office/** linguist-generated=true
+# Clean URL and legacy copies are generated from the one portfolio source.
+experience/index.html linguist-generated=true
+projects/index.html linguist-generated=true
+connect/index.html linguist-generated=true
+resume/index.html linguist-generated=true
+experience.html linguist-generated=true
+projects.html linguist-generated=true
+connect.html linguist-generated=true
+resume.html linguist-generated=true
+other.html linguist-generated=true
