@@ -30,7 +30,7 @@ Created and directed by John Waggott. Codex assisted with implementation, copy, 
 
 ## Résumé
 
-Public résumé content comes from the owner-uploaded camp résumé and subsequent corrections, including the October 2026 front-desk end date. The public copy uses professional links and email; the uploaded private telephone number is omitted. Expired safety certifications remain explicitly expired. Edit resume/content.json and run python scripts/build-resume.py (requires pdfLaTeX) to rebuild the HTML and one-page PDF. The Jake’s Resume-inspired layout attribution and MIT license are in resume/TEMPLATE-LICENSE.txt.
+Public résumé content comes from the owner-uploaded camp résumé and subsequent corrections, including the October 2026 front-desk end date. The public copy uses professional links and email; the uploaded private telephone number is omitted. Expired safety certifications remain explicitly expired. Edit resume/content.json and run python scripts/build-resume.py (requires pdfLaTeX) to rebuild the PDF and its exact PDF-rendered preview (also requires Poppler and Pillow). The Jake’s Resume-inspired layout attribution and MIT license are in resume/TEMPLATE-LICENSE.txt.
 
 ## Front Office public hosting
 

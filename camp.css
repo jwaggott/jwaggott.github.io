@@ -976,3 +976,50 @@ nav a:hover::after,nav a[aria-current]::after {
  .contact-icon { width:24px; height:24px; }
  .contact-detail { font-size:14px; }
 }
+
+.visually-hidden { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+.digital-resume.resume-pdf-preview { padding:0; border:0; background:transparent; }
+.resume-pdf-preview img { width:100%; height:auto; box-shadow:0 2px 16px #19362515; }
+.resume-file-actions { display:flex; gap:24px; flex-wrap:wrap; }
+.resume-toolbar { flex-wrap:wrap; padding-inline:0; }
+@media print { .resume-pdf-preview img { box-shadow:none; } }
+
+/* Clear education placement and dates aligned with their roles. */
+.education-row { display:grid; grid-template-columns:150px minmax(0,1fr) auto; align-items:center; gap:28px; border-block:1px solid #baa278; padding:23px 0; margin-bottom:35px; }
+.education-row h2 { font-size:27px; }
+.education-row h3 { font-size:25px; line-height:1.3; }
+.experience-editorial .education-row p { font-size:16px; margin-top:5px; }
+.experience-editorial .education-row .education-date { font:14px/1.5 Arial,sans-serif; color:var(--muted); margin:0; }
+.experience-columns { grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:48px; }
+.employer-heading { display:grid; grid-template-columns:64px minmax(0,1fr); gap:16px; }
+.employment-roles { margin-left:80px; }
+.employment-role { display:block; }
+.employment-role > div { border:0; padding:0; }
+.employment-role-heading { display:flex; align-items:baseline; justify-content:space-between; gap:18px; margin-bottom:7px; }
+.employment-role-heading h4 { font-size:21px; }
+.experience-editorial .employment-role-heading .role-date { font-size:12px; white-space:nowrap; }
+/* A quiet two-column contact page, with direct actions. */
+.connect-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:80px; align-items:start; max-width:1180px; margin:30px auto 0; }
+.connect-intro h1 { font-size:clamp(42px,4.5vw,66px); max-width:390px; }
+.connect-vignette { width:340px; max-width:100%; height:auto; margin-top:38px; }
+.connect-layout .contact-options { margin-top:5px; max-width:none; }
+.connect-layout .contact-with-icons > a { padding-block:24px; }
+@media(max-width:1100px) {
+ .employment-role-heading { display:block; }
+ .experience-editorial .employment-role-heading .role-date { margin-top:6px; white-space:normal; }
+ .connect-layout { gap:38px; }
+}
+@media(max-width:760px) {
+ .experience-columns { grid-template-columns:1fr; gap:15px; }
+ .education-row { grid-template-columns:1fr; gap:8px; }
+ .education-row h2 { font-size:25px; margin-bottom:4px; }
+ .employment-roles { margin-left:0; }
+ .employment-role { border:0; padding-left:0; }
+ .experience-sidebar { display:block; }
+ .experience-sidebar > .editorial-section:first-child { padding-top:25px; border-top:1px solid #baa278; }
+ .connect-layout { grid-template-columns:1fr; gap:32px; margin-top:10px; }
+ .connect-intro { display:grid; grid-template-columns:minmax(0,1fr) 120px; gap:16px; align-items:center; }
+ .connect-intro h1 { font-size:42px; }
+ .connect-vignette { width:120px; margin:0; }
+}
+@media(max-width:390px) { .connect-intro { grid-template-columns:minmax(0,1fr) 86px; gap:10px; } .connect-intro h1 { font-size:38px; } .connect-vignette { width:86px; } }

@@ -1,6 +1,7 @@
-"""Generate matching public HTML and Jake-style LaTeX from owner-supplied facts."""
+"""Generate the PDF and an exact PDF-rendered website preview."""
 from pathlib import Path
-import json,html,re,subprocess
+import json,html,re,subprocess,hashlib,tempfile
+from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 d=json.loads((ROOT/'resume/content.json').read_text())
 e=lambda s:html.escape(s,quote=True)
@@ -52,13 +53,22 @@ subprocess.run(['pdflatex','-interaction=nonstopmode','-halt-on-error','-output-
 base=(ROOT/'experience.html').read_text();before=base[:base.index('<main id="main"')]
 before=before.replace('<title>Experience — John Waggott</title>','<title>Résumé — John Waggott</title>').replace('https://jwaggott.github.io/experience.html','https://jwaggott.github.io/resume.html')
 before=before.replace('class="inside-page"','class="inside-page resume-page"')
-def block(title,org,date,description):
- return f'<article class="resume-entry"><div><h3>{e(title)}</h3><span>{e(date)}</span></div><p class="resume-org">{e(org)}</p><p>{e(description)}</p></article>'
-body='<main id="main" tabindex="-1"><div class="resume-toolbar"><a href="experience.html">Back to experience</a><a href="assets/resume/John_Waggott_Resume.pdf" download>Download PDF</a></div><article class="digital-resume"><header><h1>John Waggott</h1><p>Toronto, ON · <a href="mailto:'+d['email']+'">'+d['email']+'</a> · <a href="'+d['website']+'">Website</a> · <a href="'+d['linkedin']+'">LinkedIn</a></p></header>'
-body+='<section><h2>Education</h2>'+block(d['education']['name'],d['education']['qualification'],d['education']['date'],'Toronto, ON')+'</section>'
-body+='<section><h2>Experience</h2>'+''.join(block(w['title'],w['organisation'],w['date'],w['description']+(' '+w['resume_extra'] if w.get('resume_extra') else '')) for w in d['work'])+'</section>'
-body+='<section><h2>Leadership &amp; Activities</h2>'+''.join(block(l['title'],'Royal St. George’s College','Grade 12',l['description']+(' '+l['resume_extra'] if l.get('resume_extra') else '')) for l in d['leadership'][:2])+block(o['title'],o['organisation'],o['date'],o['description']+(' '+o['resume_extra'] if o.get('resume_extra') else ''))+'<p>Additional roles: House Captain, Varsity Swim Captain, Debate Captain and Peer Tutor.</p></section>'
-if d['projects']: body+='<section><h2>Projects</h2>'+''.join('<h3><a href="'+p['url']+'">'+e(p['name'])+'</a></h3><p>'+e(p['description'])+'</p>' for p in d['projects'])+'</section>'
-body+='<section><h2>Awards</h2><ul>'+''.join('<li>'+e(a)+'</li>' for a in d['awards'])+'</ul></section><section><h2>Certifications &amp; Skills</h2><p>'+e(d['languages'])+'</p><p>'+e(d['skills'])+'</p><p>'+e(d['prior_certifications'])+'</p></section></article></main></div></body></html>'
+pdf=ROOT/'assets/resume/John_Waggott_Resume.pdf'
+preview=ROOT/'assets/resume/John_Waggott_Resume_Preview.webp'
+with tempfile.TemporaryDirectory(dir=ROOT/'assets/resume') as folder:
+ image=Path(folder)/'resume'
+ subprocess.run(['pdftoppm','-r','150','-singlefile','-png',str(pdf),str(image)],check=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+ with Image.open(str(image)+'.png') as rendered:
+  width,height=rendered.size
+  rendered.save(preview,'WEBP',lossless=True)
+pdf_hash=hashlib.sha256(pdf.read_bytes()).hexdigest()
+preview_hash=hashlib.sha256(preview.read_bytes()).hexdigest()
+asset_version=pdf_hash[:12]
+pdf_url='assets/resume/John_Waggott_Resume.pdf?v='+asset_version
+preview_url='assets/resume/John_Waggott_Resume_Preview.webp?v='+asset_version
+text=subprocess.check_output(['pdftotext','-layout',str(pdf),'-']).decode()
+before=before.replace('aria-current="page"','').replace('camp.css?v=experience-7','camp.css?v=resume-9').replace('site.js?v=portfolio-6','site.js?v=resume-9')
+body=f'''<main id="main" tabindex="-1"><div class="resume-toolbar"><a href="/" id="resume-back">Go back</a><div class="resume-file-actions"><a href="{pdf_url}">Open PDF</a><a href="{pdf_url}" download="John_Waggott_Resume.pdf">Download PDF</a></div></div><article class="digital-resume resume-pdf-preview" data-pdf-sha256="{pdf_hash}"><h1 class="visually-hidden">{e(d['name'])}</h1><a href="{pdf_url}" aria-label="Open résumé PDF with selectable text"><img src="{preview_url}" alt="Résumé preview rendered from the downloadable PDF" width="{width}" height="{height}" fetchpriority="high"></a><pre class="visually-hidden">{e(text)}</pre></article></main></div></body></html>'''
 (ROOT/'resume.html').write_text(before+body)
-print('Built public résumé HTML and PDF.')
+(ROOT/'resume/build.json').write_text(json.dumps({'pdf_sha256':pdf_hash,'preview_sha256':preview_hash,'preview_source':'John_Waggott_Resume.pdf'},indent=2)+'\n')
+print('Built PDF and exact PDF-rendered preview.')

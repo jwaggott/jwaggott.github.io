@@ -1,5 +1,5 @@
 """Public portfolio navigation, editorial experience and résumé regression checks."""
-import os, shutil, subprocess, re
+import os, shutil, subprocess, re, json, hashlib
 from pathlib import Path
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
@@ -34,7 +34,7 @@ with sync_playwright() as p:
     if width==390:
      assert page.locator('.experience-sidebar').bounding_box()['y']>page.locator('.experience-primary').bounding_box()['y']
     assert page.locator('.leadership-record-grid article').count()==6
-    assert page.locator('.award-record article').count()==3
+    assert page.locator('.award-record article').count()==2
     assert page.get_by_text('June 2025–October 2026',exact=True).is_visible()
     assert page.get_by_text('Responsibilities',exact=True).count()==0
     assert page.locator('[role="tab"],[role="tabpanel"]').count()==0
@@ -49,7 +49,9 @@ with sync_playwright() as p:
     for img in page.locator('img').all():
      img.scroll_into_view_if_needed();assert img.evaluate('(el)=>el.complete&&el.naturalWidth>0')
     assert page.locator('img[src="assets/boreal-cover.webp"]').count()==1
-   if label=='Connect':assert page.get_by_role('link',name='View my résumé').is_visible()
+   if label=='Connect':
+    assert page.get_by_role('link',name='Résumé Download PDF',exact=True).get_attribute('download') is not None
+    assert page.locator('a[href="resume.html"]').count()==0
    page.get_by_role('link',name='John Waggott home',exact=True).click()
    assert urlsplit(page.url).path=='/' and not urlsplit(page.url).query
   assert not errors,errors
@@ -59,6 +61,17 @@ with sync_playwright() as p:
  page.get_by_role('link',name='View résumé',exact=True).click();assert page.locator('.digital-resume').is_visible()
  assert page.get_by_role('link',name='Download PDF',exact=True).is_visible()
  assert page.locator('body').evaluate('(el)=>el.scrollWidth<=innerWidth')
+ page.close()
+ page=browser.new_page(viewport={'width':390,'height':844})
+ for source,label in [('experience.html','View résumé')]:
+  page.goto(BASE+'/'+source)
+  page.get_by_role('link',name=label).click()
+  assert page.locator('.resume-pdf-preview img').evaluate('(e)=>e.complete&&e.naturalWidth>0')
+  assert page.locator('body').evaluate('(e)=>e.scrollWidth<=innerWidth')
+  page.get_by_role('link',name='Go back',exact=True).click()
+  page.wait_for_url('**/'+source)
+ page.goto(BASE+'/resume.html')
+ assert page.get_by_role('link',name='Go back',exact=True).get_attribute('href')=='/'
  page.close()
  page=browser.new_page(viewport={'width':1280,'height':900},reduced_motion='reduce')
  page.goto(BASE+'/index.html?v=clean-4');assert urlsplit(page.url).path=='/' and not urlsplit(page.url).query
@@ -76,3 +89,8 @@ assert 'Boreal Bound' not in text and 'Front Office' not in text
 assert '\nProjects\n' not in text
 assert 'Pages:           1' in subprocess.check_output(['pdfinfo','assets/resume/John_Waggott_Resume.pdf']).decode()
 print('PASS: editorial experience, grouped employers, responsive columns, logos, no-JS, clean URLs and résumé')
+
+manifest=json.loads(Path('resume/build.json').read_text())
+assert hashlib.sha256(Path('assets/resume/John_Waggott_Resume.pdf').read_bytes()).hexdigest()==manifest['pdf_sha256']
+assert hashlib.sha256(Path('assets/resume/John_Waggott_Resume_Preview.webp').read_bytes()).hexdigest()==manifest['preview_sha256']
+assert manifest['pdf_sha256'] in Path('resume.html').read_text()
