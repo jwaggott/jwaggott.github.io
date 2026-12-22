@@ -71,6 +71,10 @@ preview_hash=hashlib.sha256(preview.read_bytes()).hexdigest()
 asset_version=pdf_hash[:12]
 pdf_url='assets/resume/John_Waggott_Resume.pdf?v='+asset_version
 preview_url='assets/resume/John_Waggott_Resume_Preview.webp?v='+asset_version
+# Keep every download link on the same PDF version as the preview.
+for page_name in ['connect.html','experience.html']:
+ page=ROOT/page_name
+ page.write_text(re.sub(r'href="assets/resume/John_Waggott_Resume\.pdf(?:\?v=[^"]*)?"',f'href="{pdf_url}"',page.read_text()))
 text=subprocess.check_output(['pdftotext','-layout',str(pdf),'-']).decode()
 before=before.replace('aria-current="page"','').replace('camp.css?v=experience-7','camp.css?v=resume-9').replace('site.js?v=portfolio-6','site.js?v=resume-9')
 body=f'''<main id="main" tabindex="-1"><div class="resume-toolbar"><a href="/" id="resume-back">Go back</a><div class="resume-file-actions"><a href="{pdf_url}">Open PDF</a><a href="{pdf_url}" download="John_Waggott_Resume.pdf">Download PDF</a></div></div><article class="digital-resume resume-pdf-preview" data-pdf-sha256="{pdf_hash}"><h1 class="visually-hidden">{e(d['name'])}</h1><a href="{pdf_url}" aria-label="Open résumé PDF with selectable text"><img src="{preview_url}" alt="Résumé preview rendered from the downloadable PDF" width="{width}" height="{height}" fetchpriority="high"></a><pre class="visually-hidden">{e(text)}</pre></article></main></div></body></html>'''
