@@ -6,3 +6,5 @@ Logos identify the clubs listed in John Waggott’s work experience; they do not
 - York Racquets Club: https://yorkracquets.com/ — original white SVG wordmark extracted from the site’s logo element; shown on an ochre background for contrast.
 
 Award descriptions on Experience are paraphrased from the owner’s LinkedIn screenshots. The Stuart Warren description uses only the criteria visible before the screenshot’s “more” truncation.
+
+- Royal St. George’s College: school crest linked by https://rsgc.myschoolapp.com/ at https://bbk12e1-cdn.myschoolcdn.com/ftpimages/707/logo/favicon.png . Original artwork retained.
